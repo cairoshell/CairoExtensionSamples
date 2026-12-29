@@ -4,25 +4,25 @@
     <TargetFrameworks>net480;net6.0-windows</TargetFrameworks>
     <Platforms>AnyCPU</Platforms>
     <UseWPF>true</UseWPF>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
     <CairoSource>$(MSBuildThisFileDirectory)..\..\external\cairoshell\Cairo Desktop\</CairoSource>
   </PropertyGroup>
 
   <ItemGroup>
     <!--
-      Private="false" keeps Cairo's assemblies out of your package.
+      Private and ExcludeAssets keep everything that Cairo includes out of your package.
       The version properties let the extension load in versions of Cairo older than the submodule.
     -->
-    <ProjectReference Include="$(CairoSource)CairoDesktop.Application\CairoDesktop.Application.csproj" Private="false"
+    <ProjectReference Include="$(CairoSource)CairoDesktop.Application\CairoDesktop.Application.csproj;
+                               $(CairoSource)CairoDesktop.Common\CairoDesktop.Common.csproj;
+                               $(CairoSource)CairoDesktop.Infrastructure\CairoDesktop.Infrastructure.csproj"
+                      Private="false" ExcludeAssets="runtime"
                       AdditionalProperties="GenerateAssemblyVersionInfo=false;AssemblyVersion=0.0.0.0;FileVersion=0.0.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net480'">
     <Reference Include="System.ComponentModel.Composition" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(TargetFramework)' != 'net480'">
-    <!-- Included with Cairo, so only needed to compile -->
-    <PackageReference Include="System.ComponentModel.Composition" Version="6.0.0" ExcludeAssets="runtime" />
+    <Reference Include="System.Net.Http" />
   </ItemGroup>
 
   <!-- Install debug builds so that they can be tried right away -->

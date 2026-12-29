@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net480;net6.0-windows</TargetFrameworks>
+    <Platforms>AnyCPU</Platforms>
+    <UseWPF>true</UseWPF>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <CairoSource>$(MSBuildThisFileDirectory)..\..\external\cairoshell\Cairo Desktop\</CairoSource>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Private and ExcludeAssets keep everything that Cairo includes out of your package.
+      The version properties let the extension load in versions of Cairo older than the submodule.
+    -->
+    <ProjectReference Include="$(CairoSource)CairoDesktop.Application\CairoDesktop.Application.csproj;
+                               $(CairoSource)CairoDesktop.Common\CairoDesktop.Common.csproj;
+                               $(CairoSource)CairoDesktop.Infrastructure\CairoDesktop.Infrastructure.csproj"
+                      Private="false" ExcludeAssets="runtime"
+                      AdditionalProperties="GenerateAssemblyVersionInfo=false;AssemblyVersion=0.0.0.0;FileVersion=0.0.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net480'">
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- Install debug builds so that they can be tried right away -->
+  <Target Name="InstallExtension" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Debug'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(LocalAppData)\Cairo Desktop\Extensions" />
+  </Target>
+
+</Project>

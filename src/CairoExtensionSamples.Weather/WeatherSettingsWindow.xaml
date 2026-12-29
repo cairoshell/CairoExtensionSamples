@@ -1,0 +1,31 @@
+<Window x:Class="Weather.WeatherSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Weather settings"
+        Width="360"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FocusManager.FocusedElement="{Binding ElementName=SearchTextBox}">
+    <StackPanel Margin="10">
+        <Label Target="{Binding ElementName=SearchTextBox}"
+               Padding="0,0,0,5">City:</Label>
+        <DockPanel>
+            <Button Name="SearchButton"
+                    DockPanel.Dock="Right"
+                    Margin="5,0,0,0"
+                    Padding="10,2"
+                    IsDefault="True"
+                    Click="SearchButton_OnClick">Search</Button>
+            <TextBox Name="SearchTextBox"
+                     Padding="2" />
+        </DockPanel>
+        <ListBox Name="PlacesListBox"
+                 Height="150"
+                 Margin="0,10"
+                 SelectionChanged="PlacesListBox_OnSelectionChanged" />
+        <TextBlock Name="StatusTextBlock"
+                   TextWrapping="Wrap" />
+        <TextBlock Margin="0,10,0,0">Weather data by Open-Meteo.com</TextBlock>
+    </StackPanel>
+</Window>

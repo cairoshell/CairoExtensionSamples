@@ -4,6 +4,9 @@ Example extensions for [Cairo Desktop Environment](https://cairodesktop.com). Ca
 ## Publishing your own extension
 Cairo's Extension Manager can install extensions from GitHub releases. See [Packaging extensions for the Extension Manager](docs/packaging.md) for how to name, build and release yours.
 
+## Building
+The samples use Cairo's source, which is a submodule. Clone this repository with `git clone --recursive`, or run `git submodule update --init` if you already have it.
+
 ## Places.ShellFolders
 Adds additional shell folder locations to the Places menu.
 
@@ -13,15 +16,22 @@ Adds additional shell folder locations to the Places menu.
 3. Add `CairoExtensionSamples.ShellFolders.dll` to your Cairo `Extensions` directory. If you build and run with Visual Studio, this is done automatically.
 4. Start (or restart) Cairo.
 
-## Weather
-A sample menu extra extension that shows the current weather at your location. Uses the [OpenWeatherMap](https://openweathermap.org/) API and Windows Location API.
+## Copy path
+Adds a command to copy the path of a file or folder to the menu that opens when you right-click it on the desktop or in a stack.
 
 ### Usage
-1. Add `Weather.dll` to your Cairo `Extensions` directory. If you build and run with Visual Studio, this is done automatically.
+1. Add `CairoExtensionSamples.CopyPath.dll` to your Cairo `Extensions` directory. If you build and run with Visual Studio, this is done automatically.
 2. Start (or restart) Cairo.
-3. The weather menu will say "API key required". Click this and choose Settings.
-4. Enter your OpenWeatherMap API key, and click "Open Windows location settings" to ensure location is enabled.
-  - To obtain an API key, [sign up here for free](https://home.openweathermap.org/users/sign_up) and it will be emailed to you
+3. Right-click a file and choose "Copy path".
+
+## Weather
+A sample menu extra extension that shows the current weather and a 5-day forecast. Uses the [Open-Meteo](https://open-meteo.com) API, which doesn't need an API key.
+
+### Usage
+1. Add `CairoExtensionSamples.Weather.dll` to your Cairo `Extensions` directory. If you build and run with Visual Studio, this is done automatically.
+2. Start (or restart) Cairo.
+3. The weather menu will say "Weather location needed". Click this and choose Settings.
+4. Search for your city, and select it from the list.
 5. Close weather settings, and now there will be weather in your menu bar, updated every 15 minutes. Click it for more details.
 
 ## Widget

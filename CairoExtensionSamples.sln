@@ -7,9 +7,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoExtensionSamples.Shell
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoExtensionSamples.Widget", "src\CairoExtensionSamples.Widget\CairoExtensionSamples.Widget.csproj", "{6536F3E1-5437-4E75-A26D-35304BD28CD3}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WeatherNet6", "WeatherNet6\WeatherNet6.csproj", "{21F3EE84-EEBB-4DFE-B9DA-2B3E30487845}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoExtensionSamples.CopyPath", "src\CairoExtensionSamples.CopyPath\CairoExtensionSamples.CopyPath.csproj", "{21F3EE84-EEBB-4DFE-B9DA-2B3E30487845}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Weather", "Weather\Weather.csproj", "{DEE07FD7-623D-4A65-8545-D99F2FCF3599}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoExtensionSamples.Weather", "src\CairoExtensionSamples.Weather\CairoExtensionSamples.Weather.csproj", "{DEE07FD7-623D-4A65-8545-D99F2FCF3599}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
