@@ -1,0 +1,3 @@
+[submodule "external/cairoshell"]
+	path = external/cairoshell
+	url = https://github.com/cairoshell/cairoshell
