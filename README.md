@@ -1,6 +1,9 @@
 # Cairo Extension Samples
 Example extensions for [Cairo Desktop Environment](https://cairodesktop.com). Cairo extensions should be installed to the `%localappdata%\Cairo Desktop\Extensions` directory.
 
+## Publishing your own extension
+Cairo's Extension Manager can install extensions from GitHub releases. See [Packaging extensions for the Extension Manager](docs/packaging.md) for how to name, build and release yours.
+
 ## Places.ShellFolders
 Adds additional shell folder locations to the Places menu.
 
