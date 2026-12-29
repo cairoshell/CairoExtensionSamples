@@ -12,7 +12,7 @@ Add Cairo's source to your repository as a submodule:
 git submodule add https://github.com/cairoshell/cairoshell external/cairoshell
 ```
 
-Put each extension in its own folder, such as `src/Contoso.Widget/Contoso.Widget.csproj`:
+Put each extension in its own folder, such as `src/Contoso.MyExtension/Contoso.MyExtension.csproj`:
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -50,8 +50,8 @@ Put each extension in its own folder, such as `src/Contoso.Widget/Contoso.Widget
 Create one .zip for each target framework, named `<assembly name>-<target framework>.zip`:
 
 ```
-Contoso.Widget-net480.zip
-Contoso.Widget-net6.0-windows.zip
+Contoso.MyExtension-net480.zip
+Contoso.MyExtension-net6.0-windows.zip
 ```
 
 - Use an assembly name that is unique to your extension, and keep it the same in every release.
